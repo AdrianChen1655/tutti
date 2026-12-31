@@ -1,0 +1,10 @@
+{
+  "name": "tutti-field",
+  "version": "0.4.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node web/build.mjs",
+    "test": "node --test web/field/*.test.mjs"
+  }
+}
