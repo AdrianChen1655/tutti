@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src blob:; worker-src blob:"
+  />
+  <title>Tutti · 练习听评室</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f4ee;
+      color: #172f36;
+      font:
+        15px/1.6 'Segoe UI',
+        'Microsoft YaHei',
+        sans-serif;
+    }
+    main {
+      max-width: 1280px;
+      margin: auto;
+      padding: 22px 4%;
+    }
+    header,
+    .row,
+    .top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .top,
+    header {
+      justify-content: space-between;
+    }
+    header {
+      border-bottom: 1px solid #cccfc7;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    header strong {
+      font: bold 34px Georgia;
+      letter-spacing: -2px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 25px;
+    }
+    h2 {
+      font-size: 18px;
+    }
+    small,
+    label,
+    .muted,
+    summary {
+      font-size: 13px;
+      color: #496363;
+    }
+    .eyebrow {
+      font: bold 11px/1.6 'Segoe UI';
+      letter-spacing: 2px;
+      color: #207464;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #c9d4cc;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: white;
+      max-width: 100%;
+    }
+    button,
+    summary,
+    select,
+    .mn {
+      cursor: pointer;
+    }
+    button:hover,
+    .mn:hover .hit {
+      background: #e6f1e7;
+      fill: #ddecde;
+    }
+    button:disabled {
+      opacity: 0.47;
+      cursor: default;
+    }
+    button.primary,
+    .active {
+      background: #125749;
+      color: white;
+      border-color: #125749;
+    }
+    button.primary:hover,
+    .active:hover {
+      background: #16443d;
+    }
+    button.tint {
+      background: #e7f1ed;
+      color: #125749;
+      border-color: transparent;
+    }
+    label {
+      display: grid;
+      gap: 3px;
+    }
+    label input,
+    label select {
+      font-size: 15px;
+      color: #172f36;
+    }
+    section,
+    aside,
+    article {
+      background: #fff;
+      border: 1px solid #dce1da;
+      border-radius: 14px;
+      padding: 18px;
+      min-width: 0;
+    }
+    section {
+      margin: 16px 0;
+    }
+    .config {
+      align-items: end;
+    }
+    #notice {
+      margin-top: 8px;
+      color: #925319;
+      white-space: pre-line;
+    }
+    #notice:empty {
+      margin: 0;
+    }
+    #notice:not(:empty) {
+      max-height: 150px;
+      overflow: auto;
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: 235px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    .list {
+      overflow: auto;
+      max-height: 510px;
+      margin: 14px 0;
+      display: grid;
+      gap: 6px;
+    }
+    .list button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+    .list span {
+      font-size: 12px;
+    }
+    #sheet {
+      overflow: auto;
+      margin: 10px 0;
+    }
+    .system svg {
+      max-width: 100%;
+      min-width: 485px;
+      height: auto;
+      display: block;
+    }
+    #focus {
+      border-top: 1px solid #ddd;
+      padding-top: 14px;
+    }
+    .well {
+      background: #f4f7f5;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+    #why {
+      margin: 10px 0;
+      color: #7f4c14;
+    }
+    .bar {
+      margin: 10px 0;
+    }
+    #notes {
+      width: 100%;
+      resize: vertical;
+      margin: 7px 0;
+    }
+    #seek {
+      width: 100%;
+      padding: 0;
+      accent-color: #146456;
+    }
+    #meta {
+      font-variant-numeric: tabular-nums;
+    }
+    #status {
+      color: #196956;
+      font-size: 13px;
+    }
+    footer {
+      margin: 20px 0;
+      line-height: 2;
+    }
+    summary {
+      font-weight: 600;
+    }
+    details p {
+      margin-top: 10px;
+    }
+    .space {
+      flex: 1;
+    }
+    .pill {
+      border-radius: 16px;
+      padding: 5px 12px;
+      background: #e4ede4;
+      color: #175749;
+      font-size: 13px;
+    }
+    #prompt {
+      padding: 26px 12px;
+      text-align: center;
+      border: 1px dashed #adc6ba;
+      border-radius: 14px;
+      background: #f6faf6;
+    }
+    #prompt p {
+      margin: 8px auto;
+      max-width: 520px;
+    }
+    .warn {
+      color: #9b4f18;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 790px) {
+      main {
+        padding: 12px;
+      }
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .list {
+        display: flex;
+        max-height: 120px;
+      }
+      .list button {
+        white-space: nowrap;
+      }
+      aside,
+      section,
+      article {
+        padding: 12px;
+      }
+      .system svg {
+        min-width: 400px;
+      }
+      button {
+        font-size: 14px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+    }
+    body {
+      background: #f3f5f2;
+      color: #133632;
+      font-family: 'Segoe UI', 'Microsoft Yahei', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    main {
+      max-width: 1240px;
+    }
+    header {
+      border-bottom: 0;
+      margin: 0 0 16px;
+      padding: 0;
+    }
+    header strong {
+      font-size: 36px;
+    }
+    section,
+    article,
+    aside {
+      box-shadow: 0 3px 12px #193b3605;
+    }
+    #policy {
+      margin-top: 18px;
+      border-top: 1px solid #dee5df;
+      padding-top: 14px;
+    }
+    #policy button,
+    .smallbtn,
+    #clips button {
+      font-size: 13px;
+      padding: 6px 10px;
+    }
+    .box {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 9px;
+    }
+    input[type='checkbox'] {
+      accent-color: #146456;
+      width: 17px;
+      height: 17px;
+    }
+    #policyNote,
+    #info {
+      display: block;
+    }
+    #policyNote {
+      color: #46645e;
+    }
+    #sheet {
+      border-radius: 10px;
+      background: #fcfcfa;
+    }
+    #distances {
+      margin: 12px 0 18px;
+      overflow: auto;
+    }
+    #distances table {
+      border-collapse: collapse;
+      font-size: 13px;
+      width: 100%;
+      white-space: nowrap;
+      text-align: right;
+    }
+    #distances th,
+    #distances td {
+      padding: 5px 8px;
+      border-bottom: 1px solid #ecf0ec;
+    }
+    #distances th:first-child,
+    #distances td:first-child {
+      text-align: left;
+    }
+    #distances button {
+      font-size: 13px;
+      padding: 4px 8px;
+      border: 0;
+      background: #eff4f0;
+    }
+    #distances .here {
+      background: #edf4ee;
+    }
+    .high {
+      color: #b84428;
+    }
+    .low {
+      color: #205bb7;
+    }
+    .interval {
+      color: #7452aa;
+    }
+    #prior,
+    #labModel {
+      margin: 12px 0;
+    }
+    #stepRead {
+      color: #654292;
+    }
+    #curve {
+      margin: 8px 0;
+    }
+    .curveBox {
+      background: #f4f8f5;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    #curve svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .metric {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 28px;
+      font-size: 14px;
+      padding: 12px 16px;
+      background: #eff5f0;
+      border-radius: 8px;
+    }
+    .metric strong {
+      font-size: 18px;
+    }
+    #notice,
+    #labStatus {
+      font-size: 14px;
+    }
+    #labStatus {
+      color: #9b4f18;
+    }
+    #shiftInfo {
+      margin-top: 8px;
+    }
+    #review button {
+      font-size: 13px;
+      padding: 6px 9px;
+    }
+    #plateaus button {
+      font-size: 13px;
+    }
+    #why {
+      overflow-wrap: anywhere;
+    }
+    #lab {
+      scroll-margin-top: 12px;
+    }
+    #status {
+      overflow-wrap: anywhere;
+    }
+    #focus {
+      scroll-margin-top: 80px;
+    }
+    @media (max-width: 790px) {
+      .workspace > * {
+        max-width: 100%;
+      }
+      #distances td,
+      #distances th {
+        padding: 4px;
+      }
+      header strong {
+        font-size: 30px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      .policy .row {
+        gap: 6px;
+      }
+      .system svg {
+        min-width: 540px;
+      }
+      .row button {
+        max-width: 100%;
+      }
+      #sheet .system {
+        width: max-content;
+      }
+      #sheet .system svg {
+        width: 650px;
+      }
+    }
+    #noteCompare:not(:empty) {
+      padding: 12px 0;
+      border-top: 1px solid #e5e8e5;
+    }
+    .pairs {
+      display: flex;
+      gap: 5px;
+      overflow: auto;
+      padding: 7px 0;
+    }
+    .diff {
+      min-width: 66px;
+      display: grid;
+      flex: 1;
+      gap: 3px;
+      padding: 5px;
+      font-size: 13px;
+    }
+    .diff.selected {
+      background: #f1f7f4;
+      border-color: #157565;
+    }
+    .diff strong {
+      font-size: 15px;
+    }
+  </style>
+  <main>
+    <header>
+      <div class="row"><strong>Tutti</strong>　练习听评室</div>
+      <span class="pill">仅本机处理　·　试测 0.4.1</span>
+    </header>
+    <div class="top">
+      <div>
+        <div class="eyebrow">STUDIO　/　04</div>
+        <h1>先听一遍，再对照谱面</h1>
+      </div>
+      <div class="row">
+        <button id="csv" disabled>导出复核表 CSV</button
+        ><button id="clear" disabled>清空本轮</button>
+      </div>
+    </div>
+    <section>
+      <div class="row config">
+        <label>本批乐器<select id="inst"></select></label
+        ><label
+          >定音 Hz<input
+            type="number"
+            id="hz"
+            min="415"
+            max="466"
+            step=".1"
+            value="440"
+            style="width: 94px"
+        /></label>
+        <label
+          >任务<select id="task">
+            <option value="basic">D 大调 · 九音</option>
+            <option value="xml">自选单声部谱</option>
+          </select></label
+        >
+        <button id="xml" hidden>选择分谱</button
+        ><input id="scorefile" type="file" hidden accept=".musicxml,.xml,.mxl" />
+        <div class="space"></div>
+        <button id="demo" class="tint">合成示例</button
+        ><button id="load" class="primary">＋ 批量导入录音</button
+        ><input
+          type="file"
+          multiple
+          hidden
+          id="files"
+          accept="audio/*,.wav,.m4a,.mp3,.aac,.ogg,.flac,.webm"
+        />
+      </div>
+      <div id="notice" role="status"></div>
+      <p class="muted bar" id="info"></p>
+      <div id="policy" class="policy">
+        <div class="top">
+          <b id="scope">新录音的反馈设置</b>
+          <div class="row">
+            <button id="teach" class="active">教师要求</button><button id="self">自主练习</button>
+          </div>
+        </div>
+        <div class="row config bar">
+          <label
+            >容差（音分）<input
+              id="tol"
+              type="number"
+              min="1"
+              max="60"
+              step="1"
+              value="20"
+              style="width: 95px"
+          /></label>
+          <label
+            >关注内容<select id="dimension">
+              <option value="both">单音和音程</option>
+              <option value="note">单音音准</option>
+              <option value="interval">相邻音程</option>
+            </select></label
+          >
+          <label
+            >提示范围<select id="limit">
+              <option value="3">重点三处</option>
+              <option value="1">最重要一处</option>
+              <option value="0">所有疑点</option>
+            </select></label
+          >
+          <label class="box"><input id="rhythm" type="checkbox" checked />起音间隔</label
+          ><button id="spread" hidden>应用到整批</button>
+        </div>
+        <small id="policyNote"></small>
+      </div>
+      <details>
+        <summary>收作业与编号规则</summary>
+        <p>
+          先确认家长和学生愿意参加。请按乐器、分谱、定音分批导入。单独导入未编号录音会分配独立编号，不参与配对。配对请用相同编号和
+          A、B 后缀。多选时每人两条独立的完整独奏，文件名如
+          S01-A.m4a、S01-B.m4a。只交一遍也能用。编号在本轮须唯一，勿写姓名。每条最多 30 秒、32
+          MB，最多 30 条。支持浏览器可解码的 WAV、MP3、M4A
+          等。录音过长请先裁短。无声、过短或定位不足时请听原声。
+        </p>
+        <p>
+          自选谱请导入单声部 MusicXML 或 MXL，最多 32
+          个独立起音，须完整演奏。低音提琴按记谱低八度，谱内移调优先。双音、合奏、伴奏和反复暂不适用。显示简化谱，省略弓法及力度。上传新一批前请导出并清空。
+        </p>
+      </details>
+    </section>
+    <div class="workspace">
+      <aside>
+        <div class="top">
+          <h2>收件</h2>
+          <span class="muted" id="meta">0 条</span>
+        </div>
+        <div class="list" id="queue"></div>
+        <p class="muted" id="totals"></p>
+        <div class="row bar">
+          <button id="prev">上一条</button><button id="next">下一条</button>
+        </div>
+        <button id="pair" hidden>两遍连听</button>
+      </aside>
+      <article>
+        <div id="prompt">
+          <h2>从一条录音开始</h2>
+          <p>导入自己的录音，或选一组示例。按编号分开审听，听完再揭示提示。</p>
+          <small>导入的原声不会随复核表导出，也不用于训练。关闭前请导出复核表。</small>
+        </div>
+        <div id="take" hidden>
+          <div class="top">
+            <div>
+              <h2 id="code"></h2>
+              <small id="status"></small>
+            </div>
+            <div class="row">
+              <button id="play">▶ 整段</button><button id="stop">停止</button
+              ><button id="show" class="primary">揭示提示</button>
+            </div>
+          </div>
+          <input type="range" min="0" max="100" value="0" id="seek" aria-label="从此处播放" />
+          <div class="row">
+            <label
+              >初听印象<select id="first">
+                <option>未记录</option>
+                <option>暂未听出问题</option>
+                <option>音高</option>
+                <option>节奏</option>
+                <option>错漏或多音</option>
+                <option>发音或音色</option>
+                <option>录音不清</option>
+                <option>其他</option>
+              </select></label
+            ><label>优先回听<select id="spot"></select></label><small id="time"></small>
+          </div>
+        </div>
+        <div id="sheet"></div>
+        <div id="inspect" hidden>
+          <div class="muted">
+            <span class="high">● 偏高</span>　<span class="low">● 偏低</span>　<span
+              class="interval"
+              >● 音程</span
+            >　灰色待核
+          </div>
+          <div class="top">
+            <span id="match" class="muted"></span><button id="jump">下一处提示 →</button>
+          </div>
+          <div id="focus" class="bar">
+            <div class="top">
+              <b id="loc"></b>
+              <div class="row">
+                <button id="snippet">听此音</button><button id="context">听前后音</button
+                ><button id="extra" hidden>听额外段</button>
+              </div>
+            </div>
+            <p id="why"></p>
+            <p id="stepRead"></p>
+            <div id="review" class="row"></div>
+          </div>
+          <div id="noteCompare"></div>
+          <div id="distances"></div>
+          <div id="prior"></div>
+          <div class="well">
+            <div class="row">
+              <label
+                >本条结论<select id="outcome">
+                  <option>未复核</option>
+                  <option>可用</option>
+                  <option>部分可用</option>
+                  <option>对位有误</option>
+                  <option>录音需重交</option>
+                  <option>仅人工复听</option>
+                </select></label
+              ><small>点谱面逐音核对。每处可单独记下误报或漏报。</small>
+            </div>
+            <label>
+              <textarea
+                id="notes"
+                rows="2"
+                maxlength="400"
+                placeholder="写给学生的一条练习建议，请勿填姓名。随复核表导出。"
+              ></textarea>
+            </label>
+            <div class="row">
+              <button id="copy">复制本条反馈</button><span id="feedback" class="muted"></span>
+              <div class="space"></div>
+              <button id="done" class="primary">复核下一条 →</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <section>
+      <div class="row">
+        <label class="box"><input type="checkbox" id="modelOn" />启用巴赫补点实验</label
+        ><small>仅小提琴 · 上方揭示后和下方曲线同步显示 · 不改变提示和实测数据</small>
+      </div>
+      <details>
+        <summary>如何理解模型对照</summary>
+        <p>
+          用泰尔马尼巴赫独奏音高曲线训练的固定岭回归权重。避开每个音首尾各 100 毫秒，按 50 Hz 取
+          11 帧，遮住中间 3
+          帧，分别用两侧线性插值与模型预测中心帧。比较平均绝对误差，越小越好。只纳入完整窗口，排除恢复段和低覆盖段。窗口互相重叠，数值仅说明补点表现，不代表演奏准确率。实验源自
+          zz85 / midiviz 的演奏测量数据。
+        </p>
+      </details>
+    </section>
+    <section id="lab">
+      <div class="top">
+        <div>
+          <div class="eyebrow">VIOLIN　/　LAB</div>
+          <h2>换把与音高曲线</h2>
+        </div>
+        <div class="row">
+          <button id="free" class="primary">导入独奏片段</button
+          ><input id="freefile" type="file" accept="audio/*,.m4a,.wav,.mp3" hidden />
+        </div>
+      </div>
+      <p class="muted">
+        独立于上方作业。可导入最长 30
+        秒的小提琴单声部录音，沿用上方定音，按实测音高分段，不要求谱面或编号。
+      </p>
+      <div id="labStatus" role="status"></div>
+      <div id="labBody" hidden>
+        <div class="row bar" id="clips"></div>
+        <div class="top">
+          <b id="curveName"></b>
+          <div class="row">
+            <button id="exportLab">导出曲线 JSON</button><button id="resetLab">清除片段</button
+            ><button id="curvePlay">▶ 片段</button><button id="curveStop">停止</button>
+          </div>
+        </div>
+        <div id="curve"></div>
+        <div class="top bar" id="octaveNote" hidden>
+          <small id="octaveText"></small
+          ><button class="smallbtn" id="rawCurve">查看原始曲线</button>
+        </div>
+        <div class="row" id="plateaus"></div>
+        <p id="shiftInfo"></p>
+        <div id="labModel"></div>
+      </div>
+    </section>
+    <footer class="muted">
+      音高以十二平均律为参照，起音间隔按邻近速度估算。灰色待核仅供回听。无提示不代表演奏正确。<br />数据仅在当前页面内存中，刷新后清空。导出表含编号、教师判断及备注，不含文件路径和原声。示例不计入导出。
+    </footer>
+  </main>
+  <script>
+    /*CODE*/
+  </script>
+</html>
